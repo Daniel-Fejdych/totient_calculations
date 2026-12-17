@@ -21,8 +21,13 @@
 ##############################
 
 THREADS=(1 2 4 8 12 16 20 24 28 32 36 40 44 48 52 56 60 64)
-RANGES=(15000 30000 100000)
-RUNS=5
+# Ranges below ~10^6 finish in well under a millisecond for the sieves,
+# which is mostly timer noise -- keep them large enough to measure.
+RANGES=(${RANGES:-1000000 10000000 50000000})
+RUNS=${RUNS:-5}
+
+# Do not benchmark more threads than the machine has, unless forced.
+MAX_THREADS=${MAX_THREADS:-$(nproc)}
 
 NAIVE_SEQ=./totient_naive_seq
 NAIVE_OMP=./totient_naive_omp
@@ -46,7 +51,15 @@ for exe in $NAIVE_SEQ $NAIVE_OMP $SIEVE_SEQ $SIEVE_OMP $LINEAR_SEQ $LINEAR_OMP; 
     fi
 done
 
-echo "Environment OK."
+# Drop oversubscribed thread counts
+filtered=()
+for t in "${THREADS[@]}"; do
+    [ "$t" -le "$MAX_THREADS" ] && filtered+=("$t")
+done
+THREADS=("${filtered[@]}")
+[ ${#THREADS[@]} -eq 0 ] && THREADS=(1)
+
+echo "Environment OK (threads: ${THREADS[*]}, runs: $RUNS)."
 echo "Writing results to $OUTPUT_FILE"
 
 ##############################
@@ -62,7 +75,7 @@ extract_runtime() {
 average_runs() {
     local total=0
     for ((i=1; i<=RUNS; i++)); do
-        runtime=$($@ | extract_runtime)
+        runtime=$("$@" | extract_runtime)
 
         if [ -z "$runtime" ]; then
             echo "ERROR: Failed to extract runtime."

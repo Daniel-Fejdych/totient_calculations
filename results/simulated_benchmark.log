@@ -1,0 +1,59 @@
+Simulated machine : up to 64 cores, each 0.0625 x a host core (host has 4 cores)
+Core counts       : [1, 2, 4, 8, 16, 24, 32, 48, 64]
+Repetitions       : 5
+
+Simulator calibration (ground-truth 'ideal' workload):
+   1 weak cores: median  1.331 s  [1.278 .. 1.472]  relative speed 1.000
+   2 weak cores: median  1.371 s  [1.249 .. 1.507]  relative speed 0.970
+   4 weak cores: median  1.368 s  [1.195 .. 1.613]  relative speed 0.973
+   8 weak cores: median  1.330 s  [1.252 .. 1.749]  relative speed 1.000
+  16 weak cores: median  1.433 s  [1.232 .. 1.970]  relative speed 0.929
+  24 weak cores: median  1.365 s  [1.286 .. 1.554]  relative speed 0.975
+  32 weak cores: median  1.337 s  [1.255 .. 1.600]  relative speed 0.995
+  48 weak cores: median  1.266 s  [1.191 .. 1.417]  relative speed 1.051
+  64 weak cores: median  1.260 s  [1.236 .. 1.287]  relative speed 1.056
+
+Naive_Seq   N=2500000   cores=1   sim=  16.336s (+- 1.9%)  corr=  16.336s  scaled= 1.0210s  speedup= 1.00
+Naive_Seq   N=2500000   cores=8   sim=  16.091s (+- 0.5%)  corr=  16.091s  scaled= 1.0057s  speedup= 1.02
+Naive_Seq   N=2500000   cores=64  sim=  14.316s (+- 7.3%)  corr=  14.316s  scaled= 0.8948s  speedup= 1.14
+
+Naive_OMP   N=2500000   cores=1   sim=  14.124s (+- 2.3%)  corr=  14.124s  scaled= 0.8827s  speedup= 1.16
+Naive_OMP   N=2500000   cores=2   sim=   7.095s (+- 2.3%)  corr=   6.885s  scaled= 0.4303s  speedup= 2.37
+Naive_OMP   N=2500000   cores=4   sim=   3.422s (+- 2.3%)  corr=   3.330s  scaled= 0.2081s  speedup= 4.91
+Naive_OMP   N=2500000   cores=8   sim=   1.831s (+-10.7%)  corr=   1.832s  scaled= 0.1145s  speedup= 8.92
+Naive_OMP   N=2500000   cores=16  sim=   0.865s (+-13.5%)  corr=   0.803s  scaled= 0.0502s  speedup=20.33
+Naive_OMP   N=2500000   cores=24  sim=   0.607s (+-21.8%)  corr=   0.592s  scaled= 0.0370s  speedup=27.59
+Naive_OMP   N=2500000   cores=32  sim=   0.462s (+-19.1%)  corr=   0.460s  scaled= 0.0287s  speedup=35.53
+Naive_OMP   N=2500000   cores=48  sim=   0.365s (+-27.2%)  corr=   0.383s  scaled= 0.0240s  speedup=42.61
+Naive_OMP   N=2500000   cores=64  sim=   0.298s (+-26.7%)  corr=   0.315s  scaled= 0.0197s  speedup=51.86  [too short to throttle faithfully]
+
+Sieve_Seq   N=20000000  cores=1   sim=  12.065s (+- 0.9%)  corr=  12.065s  scaled= 0.7541s  speedup= 1.00
+Sieve_Seq   N=20000000  cores=8   sim=  11.895s (+- 1.4%)  corr=  11.895s  scaled= 0.7434s  speedup= 1.01
+Sieve_Seq   N=20000000  cores=64  sim=  12.086s (+- 0.6%)  corr=  12.086s  scaled= 0.7554s  speedup= 1.00
+
+Sieve_OMP   N=20000000  cores=1   sim=  13.640s (+- 2.2%)  corr=  13.640s  scaled= 0.8525s  speedup= 0.88
+Sieve_OMP   N=20000000  cores=2   sim=   7.856s (+- 3.7%)  corr=   7.624s  scaled= 0.4765s  speedup= 1.58
+Sieve_OMP   N=20000000  cores=4   sim=   5.075s (+- 9.1%)  corr=   4.938s  scaled= 0.3086s  speedup= 2.44
+Sieve_OMP   N=20000000  cores=8   sim=   3.660s (+- 4.6%)  corr=   3.661s  scaled= 0.2288s  speedup= 3.30
+Sieve_OMP   N=20000000  cores=16  sim=   2.631s (+-21.1%)  corr=   2.443s  scaled= 0.1527s  speedup= 4.94
+Sieve_OMP   N=20000000  cores=24  sim=   2.328s (+-17.6%)  corr=   2.270s  scaled= 0.1419s  speedup= 5.31
+Sieve_OMP   N=20000000  cores=32  sim=   2.362s (+-32.7%)  corr=   2.351s  scaled= 0.1469s  speedup= 5.13
+Sieve_OMP   N=20000000  cores=48  sim=   2.262s (+- 9.9%)  corr=   2.377s  scaled= 0.1486s  speedup= 5.08
+Sieve_OMP   N=20000000  cores=64  sim=   2.382s (+-23.7%)  corr=   2.515s  scaled= 0.1572s  speedup= 4.80
+
+Linear_Seq  N=50000000  cores=1   sim=  15.893s (+-65.8%)  corr=  15.893s  scaled= 0.9933s  speedup= 1.00
+Linear_Seq  N=50000000  cores=8   sim=  14.569s (+- 2.5%)  corr=  14.569s  scaled= 0.9106s  speedup= 1.09
+Linear_Seq  N=50000000  cores=64  sim=  14.021s (+- 4.5%)  corr=  14.021s  scaled= 0.8763s  speedup= 1.13
+
+Linear_OMP  N=50000000  cores=1   sim=  21.422s (+- 1.7%)  corr=  21.422s  scaled= 1.3389s  speedup= 0.74
+Linear_OMP  N=50000000  cores=2   sim=  10.801s (+- 3.4%)  corr=  10.481s  scaled= 0.6551s  speedup= 1.52
+Linear_OMP  N=50000000  cores=4   sim=   5.489s (+- 3.7%)  corr=   5.340s  scaled= 0.3338s  speedup= 2.98
+Linear_OMP  N=50000000  cores=8   sim=   2.811s (+-15.8%)  corr=   2.812s  scaled= 0.1758s  speedup= 5.65
+Linear_OMP  N=50000000  cores=16  sim=   1.506s (+-60.6%)  corr=   1.399s  scaled= 0.0874s  speedup=11.36
+Linear_OMP  N=50000000  cores=24  sim=   1.096s (+-22.6%)  corr=   1.068s  scaled= 0.0668s  speedup=14.88
+Linear_OMP  N=50000000  cores=32  sim=   0.917s (+-34.6%)  corr=   0.913s  scaled= 0.0570s  speedup=17.42
+Linear_OMP  N=50000000  cores=48  sim=   0.889s (+-52.2%)  corr=   0.934s  scaled= 0.0584s  speedup=17.02
+Linear_OMP  N=50000000  cores=64  sim=   0.674s (+-32.7%)  corr=   0.712s  scaled= 0.0445s  speedup=22.32
+
+wrote /home/me/Uploads/totient_calculations-main/results/simulated_benchmark.csv
+wrote /home/me/Uploads/totient_calculations-main/results/simulated_benchmark.md

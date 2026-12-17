@@ -1,0 +1,10 @@
+host CPUs 4, simulated core = 0.0625 host core (1/16)
+   1 weak cores: median  0.846 s  [0.821 .. 0.849]  relative speed 1.000
+   2 weak cores: median  0.891 s  [0.863 .. 0.902]  relative speed 0.949
+   4 weak cores: median  0.840 s  [0.809 .. 0.927]  relative speed 1.007
+   8 weak cores: median  0.875 s  [0.826 .. 0.921]  relative speed 0.967
+  16 weak cores: median  0.931 s  [0.877 .. 1.107]  relative speed 0.909
+  24 weak cores: median  0.968 s  [0.869 .. 1.203]  relative speed 0.874
+  32 weak cores: median  0.897 s  [0.861 .. 1.231]  relative speed 0.943
+  48 weak cores: median  0.952 s  [0.872 .. 0.997]  relative speed 0.888
+  64 weak cores: median  0.971 s  [0.923 .. 0.980]  relative speed 0.871

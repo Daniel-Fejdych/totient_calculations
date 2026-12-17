@@ -1,65 +1,59 @@
-// totient_sieve_seq.c
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <stdint.h>
-#include <time.h>
-
-/*
- * Fast sequential totient summation
- * Computes sum φ(startR..endR)
+/* totient_sieve_seq.c -- sequential classic ("Euler product") totient sieve
  *
- * Usage:
- *   ./totient_sieve_seq N
+ *   phi[i] = i for all i, then for every prime p and every multiple j of p:
+ *       phi[j] -= phi[j] / p          (i.e. phi[j] *= (1 - 1/p))
+ *
+ * A number p is prime exactly when phi[p] is still p at the time it is
+ * reached, so no separate prime sieve is needed.
+ *
+ * Complexity : O(N log log N) time, 4*(N+1) bytes of memory.
+ * Usage      : ./totient_sieve_seq N
+ *              ./totient_sieve_seq START END
+ *
+ * The table always has to be built from 1, so START only restricts the
+ * summation, not the sieving work.
  */
+
+#include "totient_common.h"
 
 int main(int argc, char *argv[])
 {
-    if (argc != 2) {
-        printf("Usage: %s startR endR\n", argv[0]);
-        return 1;
+    uint64_t start, end;
+
+    if (!tc_parse_args(argc, argv, 0, NULL, &start, &end))
+        return EXIT_FAILURE;
+
+    if (end >= UINT32_MAX) {
+        fprintf(stderr, "This sieve stores phi in 32-bit words; END must be < %u.\n"
+                        "Use totient_naive_* or totient_linear_omp for larger ranges.\n",
+                UINT32_MAX);
+        return EXIT_FAILURE;
     }
 
-    int startR = 1;
-    int endR   = atoi(argv[1]);
+    uint32_t *phi = tc_alloc(end + 1, sizeof *phi, "phi table");
+    if (!phi)
+        return EXIT_FAILURE;
 
-    if (startR < 1 || endR < startR) {
-        printf("Invalid range. Must satisfy 1 <= startR <= endR\n");
-        return 1;
+    double t0 = tc_wtime();
+
+    for (uint64_t i = 0; i <= end; i++)
+        phi[i] = (uint32_t)i;
+
+    for (uint64_t p = 2; p <= end; p++) {
+        if (phi[p] != p)
+            continue;                           /* p is composite */
+        /* p is prime: phi[p] = p - 1 and scale every multiple */
+        for (uint64_t j = p; j <= end; j += p)
+            phi[j] -= phi[j] / (uint32_t)p;
     }
 
-    /* Allocate φ array up to endR */
-    int * restrict phi = malloc((endR + 1) * sizeof(int));
-    if (!phi) {
-        printf("Memory allocation failed\n");
-        return 1;
-    }
-
-    clock_t start = clock();
-
-    /* Initialize φ[i] = i */
-    for (int i = 0; i <= endR; i++)
-        phi[i] = i;
-
-    /* Totient sieve (classic O(N log log N)) */
-    for (int p = 2; p <= endR; p++) {
-        if (phi[p] == p) {  // p is prime
-            for (int j = p; j <= endR; j += p)
-                phi[j] -= phi[j] / p;
-        }
-    }
-
-    /* Sum only the requested range */
     uint64_t sum = 0;
-    for (int i = startR; i <= endR; i++)
+    for (uint64_t i = start; i <= end; i++)
         sum += phi[i];
 
-    clock_t end = clock();
-    double runtime = (double)(end - start) / CLOCKS_PER_SEC;
+    double t1 = tc_wtime();
 
-    printf("Sum: %llu\n", (unsigned long long)sum);
-    printf("Runtime: %.6f seconds\n", runtime);
-
+    tc_report(sum, t1 - t0);
     free(phi);
-    return 0;
+    return EXIT_SUCCESS;
 }
